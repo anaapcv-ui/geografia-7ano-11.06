@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📌 Resumo — Geografia 7º ano | Domínios e Regiões</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f1; --card:#fff; --texto:#1f2a24; --texto2:#46554c; --texto3:#85938a; --borda:#e0e8e2;
+  --verde:#1f9d55; --verde-dark:#0f6b39;
+  --amazonia:#0f8a4a; --cerrado:#d98a17; --mares:#2a9d8f; --arauc:#3a6ea5; --pradaria:#7aa53a; --caatinga:#b5651d;
+  --norte:#1d8a5c; --nordeste:#e8861e; --centro:#c9a227; --sudeste:#c0392b; --sul:#2b6cb0;
+  --vermelho:#c0392b; --vermelho-bg:#fdecea;
+  --postit:#fff4b8; --postit-borda:#e8d56a;
+  --sombra:0 3px 14px rgba(31,42,36,.10); --raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);line-height:1.55;}
+.header{background:linear-gradient(135deg,#2a9d8f,#1f9d55,#d98a17);color:#fff;padding:30px 20px;text-align:center;}
+.header-badge{display:inline-block;background:rgba(255,255,255,.2);font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;margin-bottom:10px;}
+.header h1{font-family:'Fredoka',sans-serif;font-size:28px;text-shadow:0 2px 6px rgba(0,0,0,.18);}
+.header p{font-size:15px;opacity:.95;margin-top:4px;}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px;}
+
+.secao-titulo{font-family:'Fredoka',sans-serif;font-size:23px;color:var(--verde-dark);margin:30px 0 6px;display:flex;align-items:center;gap:10px;}
+.secao-sub{font-size:14.5px;color:var(--texto2);margin-bottom:16px;}
+
+.dica-flip{font-size:13px;color:var(--texto3);font-weight:700;margin-bottom:14px;}
+
+/* GRID FLIP CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.flip{perspective:1200px;height:230px;cursor:pointer;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;}
+.flip.virado .flip-inner{transform:rotateY(180deg);}
+.face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--raio);padding:16px;box-shadow:var(--sombra);display:flex;flex-direction:column;overflow:hidden;}
+.frente{color:#fff;align-items:center;justify-content:center;text-align:center;}
+.frente .icon{font-size:46px;margin-bottom:8px;}
+.frente .nome{font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;line-height:1.15;}
+.frente .toque{font-size:11.5px;opacity:.9;margin-top:10px;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:12px;}
+.verso{background:var(--card);transform:rotateY(180deg);color:var(--texto2);font-size:13.3px;overflow-y:auto;border:2px solid var(--borda);}
+.verso .vtit{font-family:'Fredoka',sans-serif;font-size:15px;margin-bottom:6px;}
+.verso ul{margin:0;padding-left:16px;}
+.verso li{margin-bottom:4px;}
+.verso b{color:var(--texto);}
+
+/* POST-ITS */
+.postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:6px;}
+.postit{background:var(--postit);border:1px solid var(--postit-borda);border-radius:8px;padding:15px 16px;box-shadow:2px 3px 8px rgba(0,0,0,.10);transform:rotate(-1deg);}
+.postit:nth-child(even){transform:rotate(1.2deg);}
+.postit .pt-tit{font-family:'Fredoka',sans-serif;font-size:14.5px;color:#8a6d00;margin-bottom:5px;}
+.postit p{font-size:13.7px;color:#5c4a00;}
+
+/* PEGADINHAS */
+.pega{background:var(--vermelho-bg);border:2px solid #f3b7af;border-radius:var(--raio);padding:14px 16px;margin-bottom:11px;display:flex;gap:11px;align-items:flex-start;}
+.pega .sel{font-size:22px;flex-shrink:0;}
+.pega .ptxt{font-size:14px;color:var(--texto2);}
+.pega .ptxt b{color:var(--vermelho);}
+
+/* TABELA REGIÕES rápida */
+.tab{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);font-size:13.6px;}
+.tab th{background:var(--verde-dark);color:#fff;padding:10px;text-align:left;font-family:'Fredoka',sans-serif;font-weight:600;}
+.tab td{padding:9px 10px;border-top:1px solid var(--borda);color:var(--texto2);}
+.tab tr:nth-child(even) td{background:#f6faf7;}
+.tab b{color:var(--texto);}
+
+/* GLOSSÁRIO */
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.gloss{background:var(--card);border-radius:12px;padding:13px 15px;box-shadow:var(--sombra);border-left:5px solid var(--verde);}
+.gloss .gt{font-family:'Fredoka',sans-serif;color:var(--verde-dark);font-size:15px;}
+.gloss p{font-size:13.5px;color:var(--texto2);margin-top:2px;}
+.rodape{text-align:center;font-size:12px;color:var(--texto3);margin-top:34px;}
+@media(max-width:600px){.header h1{font-size:22px;}.wrap{padding:16px 12px 50px;}.flip{height:250px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">GEOGRAFIA · 7º ANO · RESUMO</div>
+  <h1>📌 Brasil em Cores — Resumão</h1>
+  <p>Domínios morfoclimáticos (cap. 6) e Regiões do IBGE (cap. 7) · Prova 11/06</p>
+</div>
+
+<div class="wrap">
+
+  <div class="secao-titulo">🌿 Os 6 Domínios Morfoclimáticos</div>
+  <div class="secao-sub">Domínio = relevo + solos + clima + vegetação, tudo junto. Conceito do geógrafo <b>Aziz Ab'Saber</b>. São <b>4 intertropicais</b> + <b>2 subtropicais</b> (Araucárias e Pradarias) + as faixas de transição.</div>
+  <div class="dica-flip">👆 Toque em cada cartão para ver os detalhes (vira de volta tocando de novo).</div>
+  <div class="grid" id="gridDominios"></div>
+
+  <div class="secao-titulo">🗺️ As 5 Regiões do IBGE</div>
+  <div class="secao-sub">Região = área com características parecidas. A divisão <b>oficial</b> é do <b>IBGE</b> (1988) e serve para o governo planejar e investir. São 27 unidades (26 estados + DF).</div>
+  <div class="dica-flip">👆 Toque para virar.</div>
+  <div class="grid" id="gridRegioes"></div>
+
+  <div class="secao-titulo">⚡ Comparação rápida das regiões</div>
+  <div class="secao-sub">A tabela "campeã" — ótima para decorar os recordes de cada região.</div>
+  <table class="tab">
+    <tr><th>Região</th><th>Destaque (o "campeão")</th><th>Estados</th></tr>
+    <tr><td><b>Norte</b></td><td>MAIOR em território (~45%), pouca população, Floresta Amazônica</td><td>7 estados</td></tr>
+    <tr><td><b>Nordeste</b></td><td>MAIS estados; 4 sub-regiões; primeira colonizada</td><td>9 estados</td></tr>
+    <tr><td><b>Centro-Oeste</b></td><td>Agronegócio, Cerrado, Pantanal, Brasília (DF)</td><td>3 + DF</td></tr>
+    <tr><td><b>Sudeste</b></td><td>MAIS populosa, industrializada e urbanizada; tecnopolos</td><td>4 estados</td></tr>
+    <tr><td><b>Sul</b></td><td>MENOR em território; subtropical; minifúndios familiares</td><td>3 estados</td></tr>
+  </table>
+
+  <div class="secao-titulo">💛 Dicas de Prova</div>
+  <div class="postits">
+    <div class="postit"><div class="pt-tit">🧠 Domínio ≠ Região</div><p>Domínio morfoclimático é sobre a NATUREZA (cap. 6). Região do IBGE é divisão do GOVERNO (cap. 7). Não misture!</p></div>
+    <div class="postit"><div class="pt-tit">🏆 Os "campeões"</div><p>Norte = maior em terra. Sudeste = mais gente. Nordeste = mais estados. Sul = menor região. Sertão = maior sub-região do NE.</p></div>
+    <div class="postit"><div class="pt-tit">🌧️ Igapó x Terra firme</div><p>Igapó = colado no rio, alaga quase sempre, árvore baixa. Terra firme = parte alta, não alaga, árvore gigante (castanheira).</p></div>
+    <div class="postit"><div class="pt-tit">🧪 Calagem</div><p>No Cerrado, calagem = jogar CALCÁRIO para corrigir a ACIDEZ do solo. Não confunda com irrigação!</p></div>
+    <div class="postit"><div class="pt-tit">🚜 Petrolina e Juazeiro</div><p>Produzem frutas (manga, uva) por IRRIGAÇÃO com a água do Rio São Francisco — no semiárido/Sertão.</p></div>
+    <div class="postit"><div class="pt-tit">📍 Tocantins</div><p>Saiu da divisão de Goiás (1988), mas pertence à região NORTE — pegadinha clássica!</p></div>
+  </div>
+
+  <div class="secao-titulo">⚠️ Pegadinhas que mais derrubam</div>
+  <div id="pegas"></div>
+
+  <div class="secao-titulo">📖 Glossário</div>
+  <div class="glos" id="glos"></div>
+
+  <div class="rodape">Kit de estudos feito à mão · Geografia 7º ano · Estude e arrase na prova! 🌎</div>
+</div>
+
+<script>
+const DOMINIOS=[
+ {cor:"var(--amazonia)",icon:"🌳",nome:"Amazônico",vtit:"Floresta Amazônica",det:["Região <b>Norte</b>, clima <b>equatorial</b> (quente e úmido)","Terras baixas, muitos rios grandes e cheios","3 matas: <b>igapó</b> (no rio), <b>várzea</b> (alaga às vezes), <b>terra firme</b> (não alaga)","Degradação: madeira → gado/monocultura"]},
+ {cor:"var(--cerrado)",icon:"🌾",nome:"Cerrados",vtit:"Cerrado",det:["Região <b>Centro-Oeste</b>, clima <b>tropical</b> (seca + chuva)","Solos ácidos e pouco férteis; plantas xerófilas","Relevo: planaltos e <b>chapadas</b>","<b>Calagem</b> + fertilizantes (desde 1960) → maior produtor de <b>soja</b>"]},
+ {cor:"var(--mares)",icon:"⛰️",nome:"Mares de Morros",vtit:"Mata Atlântica",det:["Morros arredondados, do litoral do RN ao Sul","Vegetação: <b>Mata Atlântica</b> (úmida, do oceano)","É o <b>MAIS devastado</b> (colonização, cana, café, cidades)","Muitos <b>deslizamentos</b> de terra"]},
+ {cor:"var(--arauc)",icon:"🌲",nome:"Araucárias",vtit:"Araucárias (subtropical)",det:["Sul, clima <b>subtropical</b> (frio)","Árvore típica: <b>araucária</b> (pinheiro-do-paraná)","Erva-mate e cedro","Degradação: madeireiras (móveis) e agropecuária"]},
+ {cor:"var(--pradaria)",icon:"🐑",nome:"Pradarias",vtit:"Pradarias / Pampas (subtropical)",det:["Sul do RS — \"pampas\"/\"campanha gaúcha\"","Relevo plano com ondulações (<b>coxilhas</b>)","Vegetação rasteira (campos) → pecuária bovina/ovina","Solo arenoso → <b>arenização</b>"]},
+ {cor:"var(--caatinga)",icon:"🌵",nome:"Caatingas",vtit:"Caatinga",det:["Sertão nordestino, clima <b>semiárido</b> (seco)","Vegetação seca e espinhosa (cactos)","Problemas: concentração de terras, <b>desertificação</b>","<b>Petrolina/Juazeiro</b>: frutas por irrigação (Rio São Francisco)"]}
+];
+const REGIOES=[
+ {cor:"var(--norte)",icon:"🌴",nome:"Norte",vtit:"Região Norte",det:["<b>MAIOR</b> em território (~45%), pouca gente (8,6%)","Floresta Amazônica = obstáculo à ocupação","Maior população <b>indígena</b>","Manaus e Belém; economia: <b>extrativismo</b>","7 estados (AM, PA, RR, AP, AC, RO, <b>TO</b>)"]},
+ {cor:"var(--nordeste)",icon:"☀️",nome:"Nordeste",vtit:"Região Nordeste",det:["<b>MAIS estados (9)</b>; primeira colonizada","4 sub-regiões: <b>Zona da Mata</b>, <b>Agreste</b>, <b>Sertão</b>, <b>Meio-Norte</b>","Transição: Agreste e Meio-Norte","Sertão = maior; Zona da Mata = mais úmida e rica"]},
+ {cor:"var(--centro)",icon:"🐂",nome:"Centro-Oeste",vtit:"Região Centro-Oeste",det:["Cresce muito; <b>agronegócio</b> e pecuária","Cerrado; <b>Revolução Verde</b> (1960)","<b>Pantanal</b> (entre MT e MS), alaga na chuva","MT, MS, GO + <b>DF (Brasília)</b>"]},
+ {cor:"var(--sudeste)",icon:"🏙️",nome:"Sudeste",vtit:"Região Sudeste",det:["<b>MAIS populosa</b>, industrializada e urbanizada","<b>Tecnopolos</b>: S.J. dos Campos, São Carlos, Campinas","Maiores metrópoles: SP, RJ, BH","SP, MG, RJ, ES"]},
+ {cor:"var(--sul)",icon:"❄️",nome:"Sul",vtit:"Região Sul",det:["<b>MENOR</b> região; clima <b>subtropical</b>","<b>Imigração europeia</b> (fim do séc. XIX)","Mais <b>pequenas propriedades familiares</b> (minifúndios)","PR, SC, RS"]}
+];
+const PEGAS=[
+ {s:"🌳",t:"<b>O mais devastado é o Mares de Morros</b> (Mata Atlântica), NÃO a Amazônia."},
+ {s:"🧭",t:"<b>Domínios (cap.6) ≠ Regiões (cap.7).</b> Um é natureza, o outro é divisão do governo."},
+ {s:"🥇",t:"<b>Não troque os campeões:</b> Norte = maior em terra; Sudeste = mais gente; Nordeste = mais estados; Sul = menor."},
+ {s:"📍",t:"<b>Tocantins é da região Norte</b>, mesmo tendo saído da divisão de Goiás."},
+ {s:"🌲",t:"<b>Só Araucárias e Pradarias são subtropicais.</b> Os outros 4 domínios são intertropicais."},
+ {s:"💧",t:"<b>Calagem corrige a acidez</b> do solo (calcário). Irrigação leva água — são coisas diferentes."}
+];
+const GLOS=[
+ {t:"Domínio morfoclimático",d:"Grande área que combina relevo, solos, clima e vegetação parecidos."},
+ {t:"Xerófila",d:"Planta adaptada à seca, como os cactos."},
+ {t:"Calagem",d:"Misturar calcário no solo para corrigir a acidez."},
+ {t:"Arenização",d:"Quando a chuva tira o solo e aparece só areia (nos pampas)."},
+ {t:"Desertificação",d:"Processo em que o solo vai virando quase um deserto."},
+ {t:"Regionalizar",d:"Agrupar lugares por características em comum."},
+ {t:"IBGE",d:"Instituto Brasileiro de Geografia e Estatística — fez a divisão oficial das regiões."},
+ {t:"Minifúndio",d:"Pequena propriedade rural, comum no Sul."},
+ {t:"Tecnopolo",d:"Cidade com indústrias de alta tecnologia (ex.: Campinas)."},
+ {t:"Pecuária extensiva",d:"Criação de gado solto em grandes áreas, comum no Sertão."}
+];
+function cardHTML(o){
+  let lis=o.det.map(d=>'<li>'+d+'</li>').join('');
+  return `<div class="flip" onclick="this.classList.toggle('virado')">
+    <div class="flip-inner">
+      <div class="face frente" style="background:linear-gradient(135deg,${o.cor},rgba(0,0,0,.12))">
+        <div class="icon">${o.icon}</div><div class="nome">${o.nome}</div><div class="toque">toque para ver ▸</div>
+      </div>
+      <div class="face verso"><div class="vtit">${o.vtit}</div><ul>${lis}</ul></div>
+    </div></div>`;
+}
+document.getElementById('gridDominios').innerHTML=DOMINIOS.map(cardHTML).join('');
+document.getElementById('gridRegioes').innerHTML=REGIOES.map(cardHTML).join('');
+document.getElementById('pegas').innerHTML=PEGAS.map(p=>`<div class="pega"><div class="sel">${p.s}</div><div class="ptxt">${p.t}</div></div>`).join('');
+document.getElementById('glos').innerHTML=GLOS.map(g=>`<div class="gloss"><div class="gt">${g.t}</div><p>${g.d}</p></div>`).join('');
+</script>
+</body>
+</html>

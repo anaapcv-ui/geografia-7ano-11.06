@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Leitura Guiada — Geografia 7º ano | Domínios morfoclimáticos e Regiões do IBGE</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f8f4; --card:#ffffff; --borda:#e2e8e2; --texto:#1f2a24; --texto2:#4a5a50; --texto3:#85938a;
+  --verde:#1f9d55; --verde-dark:#0f6b39; --verde-bg:#e7f6ec;
+  --amazonia:#0f8a4a; --cerrado:#d98a17; --mares:#2a9d8f; --arauc:#3a6ea5; --caatinga:#b5651d; --transicao:#7a8c3a;
+  --norte:#1d8a5c; --nordeste:#e8861e; --centro:#c9a227; --sudeste:#c0392b; --sul:#2b6cb0; --ibge:#2c5aa0;
+  --vermelho:#c0392b; --vermelho-bg:#fdecea; --amarelo-bg:#fff8e1; --amarelo-borda:#f5d77a;
+  --sombra:0 3px 14px rgba(31,42,36,.09); --raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;line-height:1.6;}
+
+/* HEADER VERDE (regra da Leitura Guiada) */
+.header{background:linear-gradient(135deg,#0f6b39 0%,#0a4f2a 100%);color:#eafaf0;padding:30px 20px 26px;text-align:center;position:relative;}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#1f9d55,#7bdca0,#1f9d55);}
+.header-badge{display:inline-block;background:rgba(255,255,255,.16);font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;margin-bottom:12px;}
+.header h1{font-family:'Fredoka',sans-serif;font-size:27px;font-weight:700;margin-bottom:6px;}
+.header p{font-size:15px;opacity:.92;max-width:640px;margin:0 auto;}
+
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 60px;}
+
+/* COMO FUNCIONA */
+.como{background:var(--card);border:2px solid var(--verde-bg);border-radius:var(--raio);padding:18px 20px;margin-bottom:20px;box-shadow:var(--sombra);}
+.como h2{font-family:'Fredoka',sans-serif;font-size:17px;color:var(--verde-dark);margin-bottom:8px;}
+.como p{font-size:14.5px;color:var(--texto2);}
+.como b{color:var(--verde-dark);}
+
+/* PAINEL SALVAMENTO */
+.painel{background:#0f6b39;color:#eafaf0;border-radius:var(--raio);padding:14px 18px;margin-bottom:20px;}
+.painel-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.painel-status{font-size:13px;}
+.painel-status b{color:#bdf0d0;}
+.painel-botoes{display:flex;gap:7px;flex-wrap:wrap;}
+.btn-ctrl{background:rgba(255,255,255,.15);color:#eafaf0;border:none;font-family:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;cursor:pointer;transition:.15s;}
+.btn-ctrl:hover{background:rgba(255,255,255,.28);}
+.btn-ctrl.perigo{background:rgba(192,57,43,.55);}
+.btn-ctrl.perigo:hover{background:rgba(192,57,43,.85);}
+.input-file{display:none;}
+
+/* PROGRESSO */
+.progress-wrap{margin-bottom:22px;}
+.progress-bar-bg{background:#d7e6db;height:14px;border-radius:10px;overflow:hidden;}
+.progress-bar{background:linear-gradient(90deg,#1f9d55,#7bdca0);height:100%;width:0;border-radius:10px;transition:width .4s;}
+.progress-label{text-align:center;font-size:13.5px;font-weight:700;color:var(--verde-dark);margin-top:7px;}
+.progress-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;}
+.dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#d7e6db;color:#789;}
+.dot.completo{background:var(--verde);color:#fff;}
+.dot.atual{background:#fff;color:var(--verde-dark);border:3px solid var(--verde);}
+.dot.bloqueado{opacity:.5;}
+
+/* BLOCO */
+.bloco{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden;margin-bottom:24px;border:1px solid var(--borda);}
+.bloco-header{padding:18px 20px;display:flex;align-items:center;gap:14px;color:#fff;}
+.bloco-num{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700;flex-shrink:0;}
+.bloco-icon{font-size:26px;}
+.bloco-titulo{font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;line-height:1.25;}
+.bloco-paginas{font-size:12px;opacity:.9;font-weight:700;}
+.bloco-texto{padding:20px 22px;background:#fcfdfc;}
+.bloco-texto-label{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--texto3);margin-bottom:10px;}
+.bloco-texto p{margin-bottom:12px;font-size:15.5px;color:var(--texto2);}
+.bloco-texto p:last-child{margin-bottom:0;}
+.bloco-texto strong{color:var(--texto);font-weight:800;}
+.bloco-texto .destaque{background:#fff8e1;padding:1px 5px;border-radius:5px;font-weight:700;color:#8a6d1a;}
+.bloco-perguntas{padding:20px 22px;}
+.bloco-perguntas-label{font-size:13px;font-weight:800;color:var(--verde-dark);margin-bottom:14px;}
+.pergunta{margin-bottom:18px;}
+.pergunta-txt{font-size:15px;font-weight:700;color:var(--texto);margin-bottom:7px;}
+.pergunta-txt span{color:var(--verde);}
+textarea{width:100%;border:2px solid var(--borda);border-radius:10px;padding:11px;font-family:inherit;font-size:14.5px;color:var(--texto);resize:vertical;min-height:62px;transition:.15s;}
+textarea:focus{outline:none;border-color:var(--verde);}
+textarea:disabled{background:#f4f7f4;color:var(--texto2);}
+.modelo{display:none;margin-top:9px;background:var(--verde-bg);border-left:4px solid var(--verde);border-radius:8px;padding:11px 13px;font-size:14px;color:var(--texto2);}
+.modelo.visivel{display:block;}
+.modelo b{color:var(--verde-dark);}
+.autoaval{display:none;margin-top:9px;gap:8px;align-items:center;flex-wrap:wrap;}
+.autoaval.visivel{display:flex;}
+.autoaval span{font-size:13px;font-weight:700;color:var(--texto3);}
+.btn-aval{border:2px solid var(--borda);background:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer;}
+.btn-aval.acertei.sel{background:var(--verde);color:#fff;border-color:var(--verde);}
+.btn-aval.revisar.sel{background:var(--amarelo-borda);color:#7a5d00;border-color:#e0bf55;}
+.bloco-acoes{padding:0 22px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.btn-conferir{background:var(--verde);color:#fff;border:none;font-family:'Fredoka',sans-serif;font-size:15px;font-weight:600;padding:11px 22px;border-radius:11px;cursor:pointer;transition:.15s;}
+.btn-conferir:hover{background:var(--verde-dark);}
+.btn-conferir.desabilitado{background:#c2d4c8;cursor:not-allowed;}
+.btn-avancar{background:#0f6b39;color:#fff;border:none;font-family:'Fredoka',sans-serif;font-size:15px;font-weight:600;padding:11px 22px;border-radius:11px;cursor:pointer;display:none;}
+.btn-avancar.visivel{display:inline-block;}
+.aviso-preencha{font-size:13px;color:var(--texto3);font-weight:700;}
+
+/* PEGADINHAS */
+.pegadinhas{background:var(--vermelho-bg);border:2px solid #f3b7af;border-radius:var(--raio);padding:22px;margin-top:10px;display:none;}
+.pegadinhas.visivel{display:block;}
+.pegadinhas h2{font-family:'Fredoka',sans-serif;color:var(--vermelho);font-size:20px;margin-bottom:6px;}
+.pegadinhas .sub{font-size:14px;color:var(--texto2);margin-bottom:14px;}
+.pegadinha{background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14.5px;color:var(--texto2);border-left:4px solid var(--vermelho);}
+.pegadinha b{color:var(--vermelho);}
+
+/* RESUMO FINAL */
+.resumo-final{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:24px;margin-top:24px;text-align:center;display:none;}
+.resumo-final.visivel{display:block;}
+.resumo-final h2{font-family:'Fredoka',sans-serif;color:var(--verde-dark);font-size:23px;margin-bottom:8px;}
+.resumo-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0;}
+.stat{background:var(--verde-bg);border-radius:12px;padding:14px 22px;}
+.stat .n{font-family:'Fredoka',sans-serif;font-size:30px;font-weight:700;color:var(--verde-dark);}
+.stat .l{font-size:12.5px;color:var(--texto2);font-weight:700;}
+.stat.rev{background:var(--amarelo-bg);}
+.stat.rev .n{color:#8a6d1a;}
+.resumo-final .dica{font-size:14.5px;color:var(--texto2);margin-top:6px;}
+
+.rodape{text-align:center;font-size:12.5px;color:var(--texto3);margin-top:30px;}
+@media(max-width:600px){.header h1{font-size:22px;}.bloco-titulo{font-size:16px;}.wrap{padding:14px 12px 50px;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">GEOGRAFIA · 7º ANO · LEITURA GUIADA</div>
+  <h1>🌎 Brasil em Cores: a natureza e as regiões</h1>
+  <p>Capítulos 6 e 7 — Domínios morfoclimáticos e Regiões do IBGE · Prova 11/06</p>
+</div>
+
+<div class="wrap">
+  <div class="como">
+    <h2>🧭 Como funciona</h2>
+    <p>Leia cada bloco com calma e responda às perguntas <b>com suas próprias palavras</b> (não precisa decorar — o importante é entender!). Clique em <b>Conferir</b> para ver a resposta-modelo e marcar se você acertou ou precisa revisar. O próximo bloco só abre depois que você concluir o anterior. Seu progresso fica salvo sozinho. 💚</p>
+  </div>
+
+  <div class="painel">
+    <div class="painel-top">
+      <div class="painel-status">💾 Último salvamento: <b id="ultimoSalvo">ainda não salvou</b></div>
+      <div class="painel-botoes">
+        <button class="btn-ctrl" id="btnExportar">📥 Exportar</button>
+        <button class="btn-ctrl" id="btnImportarTrigger">📤 Importar</button>
+        <input type="file" id="btnImportar" class="input-file" accept=".json">
+        <button class="btn-ctrl perigo" id="btnZerar">🗑️ Zerar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar" id="progBar"></div></div>
+    <div class="progress-label" id="progLabel">Bloco 1 de 12</div>
+    <div class="progress-dots" id="progDots"></div>
+  </div>
+
+  <div id="blocos"></div>
+
+  <div class="pegadinhas" id="pegadinhas">
+    <h2>⚠️ 10 Pegadinhas da Prova</h2>
+    <p class="sub">Erros que mais aparecem — leia com atenção antes da prova!</p>
+    <div id="listaPegadinhas"></div>
+  </div>
+
+  <div class="resumo-final" id="resumoFinal">
+    <h2>🎉 Você concluiu a Leitura Guiada!</h2>
+    <p class="dica">Veja como foi sua autoavaliação:</p>
+    <div class="resumo-stats">
+      <div class="stat"><div class="n" id="totAcertei">0</div><div class="l">✅ Já sei bem</div></div>
+      <div class="stat rev"><div class="n" id="totRevisar">0</div><div class="l">📌 Preciso revisar</div></div>
+    </div>
+    <p class="dica" id="dicaFinal">Agora siga para o <b>Quiz</b> para testar o que aprendeu!</p>
+  </div>
+
+  <div class="rodape">Kit de estudos feito à mão · Geografia 7º ano · Domínios morfoclimáticos e Regiões do IBGE</div>
+</div>
+
+<script>
+const STORAGE_KEY = "geo7_cap67_leitura_v1";
+
+const BLOCOS = [
+ {cor:"#1f9d55", icon:"🗺️", titulo:"O que são domínios morfoclimáticos?", paginas:"Cap. 6 · p.86",
+  texto:`<p>Imagine olhar para o Brasil e separá-lo em "pedaços de natureza" parecidos entre si. Foi mais ou menos isso que o geógrafo <strong>Aziz Ab'Saber</strong> fez. Ele criou a ideia de <strong>domínios morfoclimáticos</strong>: grandes áreas que combinam, ao mesmo tempo, quatro coisas — <span class="destaque">relevo, solos, clima e vegetação</span>.</p>
+  <p>A grande sacada é olhar tudo <strong>junto e integrado</strong>, e não cada coisa separada. Por isso esse jeito de estudar o Brasil é mais completo do que olhar só o relevo ou só a vegetação.</p>
+  <p>Ab'Saber identificou <strong>seis domínios</strong>: Amazônico, dos Cerrados, das Caatingas, dos Mares de Morros, das Araucárias e das Pradarias. Entre eles existem ainda as <strong>faixas de transição</strong>, onde uma paisagem vai virando a outra aos poucos.</p>`,
+  perguntas:[
+   {q:"Quais são os quatro elementos da natureza que um domínio morfoclimático junta?", r:"Relevo, solos, clima e vegetação — analisados de forma integrada (todos juntos)."},
+   {q:"Quem criou esse conceito e por que ele é considerado mais completo?", r:"O geógrafo Aziz Ab'Saber. É mais completo porque analisa vários elementos da natureza ao mesmo tempo, e não só um (como só o relevo ou só a vegetação)."},
+   {q:"Quantos domínios existem no Brasil e o que são as faixas de transição?", r:"Seis domínios. As faixas de transição são áreas entre dois domínios onde as paisagens e vegetações se misturam aos poucos (nenhum domínio termina de repente)."}
+  ]},
+
+ {cor:"#0f8a4a", icon:"🌳", titulo:"Domínio Amazônico", paginas:"Cap. 6 · p.87-90",
+  texto:`<p>É o domínio da <strong>Floresta Amazônica</strong>, na região Norte (e partes do Centro-Oeste e Nordeste). Tem <strong>terras baixas</strong>, clima <span class="destaque">equatorial</span> (quente e muito úmido) e <strong>muitos rios grandes e cheios</strong>. O Rio Amazonas é alimentado pelas chuvas e também pelo derretimento de neve nos Andes.</p>
+  <p>A floresta tem três "andares" diferentes, dependendo da água: a <strong>mata de igapó</strong> (a mais perto dos rios, alagada quase o ano todo, com árvores baixas e a vitória-régia); a <strong>mata de várzea</strong> (alaga só em parte do ano, nas cheias, com solo fértil e a seringueira); e a <strong>mata de terra firme</strong> (nas partes altas, não alaga, com as maiores árvores, como a castanheira de até 50 metros).</p>
+  <p>A degradação acontece sempre na mesma ordem: derrubam as árvores grandes (que valem dinheiro) e depois colocam <strong>gado</strong> ou <strong>monocultura para exportação</strong> no lugar.</p>`,
+  perguntas:[
+   {q:"Qual é o clima do Domínio Amazônico e como isso afeta os rios?", r:"Clima equatorial (quente e muito úmido), com muita chuva. Isso alimenta rios numerosos e volumosos (grandes e cheios)."},
+   {q:"Quais são as três matas da floresta e qual fica mais perto dos rios?", r:"Mata de igapó, mata de várzea e mata de terra firme. A mata de igapó fica mais perto dos rios e fica alagada quase o ano todo."},
+   {q:"Como costuma acontecer a degradação da Amazônia?", r:"Primeiro derrubam as árvores grandes (madeira de valor) e depois usam a área para criar gado ou para monocultura voltada à exportação."}
+  ]},
+
+ {cor:"#d98a17", icon:"🌾", titulo:"Domínio dos Cerrados", paginas:"Cap. 6 · p.91-92",
+  texto:`<p>Fica na região <strong>Centro-Oeste</strong>. Tem clima <span class="destaque">tropical</span>: quente o ano todo, com uma estação <strong>seca</strong> e outra <strong>chuvosa</strong>. Por isso a vegetação fica seca na época sem chuva e floresce quando chove.</p>
+  <p>Os solos são <strong>pouco férteis e ácidos</strong>. As plantas são <strong>xerófilas</strong> (resistem à seca), com troncos retorcidos e casca grossa (o súber), que protege do fogo das queimadas. O relevo tem planaltos e <strong>chapadas</strong> (morros de topo achatado).</p>
+  <p>Por muito tempo, o Cerrado foi considerado ruim para a agricultura. Isso mudou a partir de <strong>1960</strong>, com a <strong>calagem</strong> (jogar calcário para corrigir a acidez do solo) e os fertilizantes. Hoje o Centro-Oeste é o maior produtor de <strong>soja</strong> do Brasil — mas isso trouxe degradação e resíduos de agrotóxicos nos rios.</p>`,
+  perguntas:[
+   {q:"Como é o clima do Cerrado e por que a vegetação muda ao longo do ano?", r:"Clima tropical, quente o ano todo, com estação seca e estação chuvosa. A vegetação fica seca na época sem chuva e floresce quando chove."},
+   {q:"O que é a calagem e para que ela serve?", r:"É misturar calcário ao solo para corrigir a acidez. Serve para deixar o solo (que é ácido e pouco fértil) bom para a agricultura."},
+   {q:"Qual é hoje o principal produto agrícola do Cerrado/Centro-Oeste?", r:"A soja (o Centro-Oeste é o maior produtor de soja do Brasil). Também milho, algodão e cana."}
+  ]},
+
+ {cor:"#2a9d8f", icon:"⛰️", titulo:"Domínio dos Mares de Morros", paginas:"Cap. 6 · p.93-94",
+  texto:`<p>Esse domínio é uma faixa de <strong>morros de topos arredondados</strong> e serras que vai do litoral do Rio Grande do Norte até o Sul, entrando pelo interior de São Paulo. A vegetação é a <strong>Mata Atlântica</strong> (floresta tropical bem densa, com árvores altas como o jatobá), favorecida pela umidade do oceano.</p>
+  <p>Atenção: ele é o <span class="destaque">domínio MAIS devastado</span> do Brasil! Por quê? Porque foi onde começou a colonização portuguesa, com plantações de cana e café, e é onde estão as maiores cidades. Hoje só sobra Mata Atlântica em parques no alto das serras.</p>
+  <p>Como tem muitos morros, muita chuva e muita gente morando nas encostas, é o domínio com mais <strong>deslizamentos de terra</strong>, que causam muitas vítimas todo ano.</p>`,
+  perguntas:[
+   {q:"Qual vegetação predomina nos Mares de Morros e por que ele é tão úmido?", r:"A Mata Atlântica. É úmido por causa da proximidade do oceano (clima tropical + umidade do mar)."},
+   {q:"Por que esse é o domínio mais devastado do Brasil?", r:"Porque foi a área da colonização portuguesa, com cana e café de exportação, e onde estão as maiores cidades e mais gente. Sobrou pouca mata, só em parques no alto das serras."},
+   {q:"Por que ocorrem tantos deslizamentos de terra nesse domínio?", r:"Porque tem muitos morros e serras, muita chuva e muita gente morando nas encostas."}
+  ]},
+
+ {cor:"#3a6ea5", icon:"🌲", titulo:"Domínios das Araucárias e das Pradarias (subtropicais)", paginas:"Cap. 6 · p.94-95",
+  texto:`<p>Esses dois domínios ficam no <strong>Sul</strong> e têm clima <span class="destaque">subtropical</span> (mais frio). São os únicos dois domínios subtropicais — os outros quatro são intertropicais.</p>
+  <p>O <strong>Domínio das Araucárias</strong> tem a araucária (o pinheiro-do-paraná), além de erva-mate e cedro. Está bem comprometido pela exploração das madeireiras (para fazer móveis) e pela agropecuária, que aproveita seus solos férteis.</p>
+  <p>O <strong>Domínio das Pradarias</strong> é a "campanha gaúcha" ou "os pampas", no sul do Rio Grande do Sul. Tem relevo plano com pequenas ondulações (as <strong>coxilhas</strong>) e vegetação rasteira de campos (como uma pastagem natural), usada para a pecuária de gado e ovelhas. Como o solo é arenoso, sofre com a <strong>arenização</strong> (a chuva tira o solo de cima e aparece só areia sem fertilidade).</p>`,
+  perguntas:[
+   {q:"Qual é o clima dos domínios das Araucárias e das Pradarias?", r:"Clima subtropical (mais frio). São os dois únicos domínios subtropicais do Brasil."},
+   {q:"Qual é a árvore típica do Domínio das Araucárias?", r:"A araucária, também chamada de pinheiro-do-paraná."},
+   {q:"O que é a arenização e onde ela ocorre?", r:"É quando a chuva retira o solo de cima e aparece a camada de areia sem fertilidade. Ocorre no Domínio das Pradarias (pampas/campanha gaúcha), porque o solo é arenoso."}
+  ]},
+
+ {cor:"#b5651d", icon:"🌵", titulo:"Domínio das Caatingas + faixas de transição", paginas:"Cap. 6 · p.96-97",
+  texto:`<p>A Caatinga fica no <strong>sertão nordestino</strong> e tem clima <span class="destaque">semiárido</span>: muito calor e longos períodos <strong>sem chuva</strong>. O relevo é de terras baixas e a vegetação é seca e espinhosa (cactos e plantas que perdem as folhas para não perder água).</p>
+  <p>Historicamente foi ocupada com gado. Tem problemas como a <strong>concentração de terras</strong> e a <strong>desertificação</strong> (o solo vai virando quase um deserto). Mas há sucesso na agricultura com <strong>irrigação</strong>: as cidades de <strong>Petrolina (PE) e Juazeiro (BA)</strong>, às margens do <strong>Rio São Francisco</strong>, produzem frutas como manga e uva para exportação.</p>
+  <p>Por fim, lembre das <strong>faixas de transição</strong>: nenhum domínio acaba de repente. Entre o Cerrado e a Amazônia, por exemplo, as duas vegetações se misturam.</p>`,
+  perguntas:[
+   {q:"Como é o clima da Caatinga e como são suas plantas?", r:"Clima semiárido (muito calor e longos períodos sem chuva). As plantas são secas e espinhosas (cactos, plantas que perdem as folhas na seca)."},
+   {q:"Como a agricultura conseguiu dar certo em Petrolina e Juazeiro?", r:"Por meio da irrigação artificial, usando a água do Rio São Francisco. Elas produzem frutas como manga e uva para exportação."},
+   {q:"O que são faixas de transição? Dê um exemplo.", r:"São áreas entre dois domínios onde as vegetações se misturam, porque nenhum domínio termina de repente. Ex.: entre o Cerrado e a Amazônia."}
+  ]},
+
+ {cor:"#2c5aa0", icon:"🧭", titulo:"O conceito de região e a divisão do IBGE", paginas:"Cap. 7 · p.104-106",
+  texto:`<p>Começa o capítulo 7! <strong>Região</strong> é uma área que tem características parecidas, que a diferenciam do que está em volta. <strong>Regionalizar</strong> é agrupar lugares por essas semelhanças (físicas, econômicas, sociais ou culturais) para estudar melhor.</p>
+  <p>O Brasil tem <strong>27 unidades federativas</strong> (26 estados + o Distrito Federal, onde fica Brasília). Para organizar tudo isso, o <span class="destaque">IBGE (Instituto Brasileiro de Geografia e Estatística)</span> criou a divisão regional <strong>oficial</strong> do país, em <strong>1988</strong>.</p>
+  <p>Para que serve essa divisão? Para o governo <strong>analisar dados, planejar políticas públicas e direcionar investimentos</strong> para áreas com problemas parecidos. O Brasil foi dividido em <strong>5 macrorregiões</strong>: Norte, Nordeste, Centro-Oeste, Sudeste e Sul.</p>`,
+  perguntas:[
+   {q:"O que significa 'região' em Geografia?", r:"É uma área com características comuns (físicas, econômicas, sociais ou culturais) que a diferenciam das áreas vizinhas."},
+   {q:"Quem fez a divisão regional oficial do Brasil e em que ano?", r:"O IBGE (Instituto Brasileiro de Geografia e Estatística), em 1988."},
+   {q:"Para que serve a regionalização do IBGE e quais são as 5 regiões?", r:"Serve para o governo analisar dados, planejar políticas públicas e direcionar investimentos. As regiões são: Norte, Nordeste, Centro-Oeste, Sudeste e Sul."}
+  ]},
+
+ {cor:"#1d8a5c", icon:"🌴", titulo:"Região Norte", paginas:"Cap. 7 · p.108-109",
+  texto:`<p>É a <span class="destaque">MAIOR região</span> do Brasil em território (45% do país!), mas tem <strong>pouca gente</strong> (só 8,6% da população). Tem 7 estados: Amazonas, Pará, Roraima, Amapá, Acre, Rondônia e Tocantins.</p>
+  <p>Por que tão pouca gente? Por causa da <strong>Floresta Amazônica</strong>, que funciona como um obstáculo natural à ocupação. É também a região com a <strong>maior população indígena</strong> do país.</p>
+  <p>As cidades industriais mais importantes são <strong>Manaus (AM) e Belém (PA)</strong>, que cresceram no fim do século XIX com a extração de <strong>látex</strong> das seringueiras. A base econômica é o <strong>extrativismo</strong>: látex, açaí, castanha-do-pará, madeira, minério de ferro e ouro.</p>`,
+  perguntas:[
+   {q:"A região Norte é grande ou pequena em território? E em população?", r:"É a MAIOR em território (cerca de 45% do Brasil), mas tem POUCA população (só 8,6%)."},
+   {q:"Por que a região Norte tem população baixa?", r:"Por causa da Floresta Amazônica, que é um obstáculo natural à ocupação e ao desenvolvimento urbano e industrial."},
+   {q:"Quais são as duas cidades industriais importantes e do que vive a economia da região?", r:"Manaus (AM) e Belém (PA). A economia vive principalmente do extrativismo (látex, açaí, castanha, madeira, minérios)."}
+  ]},
+
+ {cor:"#e8861e", icon:"☀️", titulo:"Região Nordeste e suas 4 sub-regiões", paginas:"Cap. 7 · p.110-113",
+  texto:`<p>É a região com o <span class="destaque">MAIOR número de estados (9)</span> e foi a primeira a ser colonizada. Divide-se em <strong>4 sub-regiões</strong>:</p>
+  <p>• <strong>Zona da Mata</strong>: perto do litoral, a mais úmida, povoada e industrializada. Tem o solo de massapê (muito fértil) e foi onde começou a cana-de-açúcar.<br>
+  • <strong>Agreste</strong>: área de <strong>transição</strong> entre a Zona da Mata e o Sertão. Pequenas propriedades com algodão, milho, frutas.<br>
+  • <strong>Sertão</strong>: a MAIOR em extensão. Pouca chuva, solos pobres, pecuária extensiva. A irrigação (Petrolina e Juazeiro) ajuda.<br>
+  • <strong>Meio-Norte</strong>: também é <strong>transição</strong>, entre o clima semiárido e o equatorial. Tem a Mata dos Cocais (carnaúba e babaçu).</p>
+  <p>Guarde bem: <strong>Agreste e Meio-Norte são as duas sub-regiões de transição</strong> do Nordeste.</p>`,
+  perguntas:[
+   {q:"Quais são as 4 sub-regiões do Nordeste?", r:"Zona da Mata, Agreste, Sertão e Meio-Norte."},
+   {q:"Quais sub-regiões do Nordeste são áreas de transição?", r:"O Agreste (entre Zona da Mata e Sertão) e o Meio-Norte (entre o clima semiárido e o equatorial)."},
+   {q:"O que caracteriza o Sertão em relação a chuva, solo e economia?", r:"Pouca chuva, solos rasos e pouco férteis, e economia baseada na pecuária extensiva e na agricultura de subsistência (a irrigação melhora a produção em alguns pontos)."}
+  ]},
+
+ {cor:"#c9a227", icon:"🐂", titulo:"Região Centro-Oeste (e o Pantanal)", paginas:"Cap. 7 · p.115-117",
+  texto:`<p>É uma das regiões que mais <strong>crescem</strong> (em população e em cidades), puxada pelo <strong>agronegócio</strong> e pela pecuária. A vegetação é o Cerrado, com planaltos e chapadões. A agricultura só virou forte aqui depois da <span class="destaque">Revolução Verde</span> (anos 1960: máquinas, irrigação e produtos químicos).</p>
+  <p>Tem 3 estados + o Distrito Federal: <strong>Mato Grosso, Mato Grosso do Sul, Goiás e o DF (Brasília)</strong>.</p>
+  <p>Entre MT e MS está o <strong>Pantanal</strong>, uma área plana e baixa que alaga na estação chuvosa, quando o rio Paraguai transborda. Curiosidade: o Centro-Oeste teve estados divididos — Mato Grosso foi dividido em 1977 (criando o MS), e Goiás foi dividido em 1988 (criando Tocantins, que foi para a região Norte).</p>`,
+  perguntas:[
+   {q:"O que mais movimenta a economia do Centro-Oeste?", r:"O agronegócio e a pecuária (agricultura moderna e mecanizada, principalmente soja)."},
+   {q:"O que foi a Revolução Verde e por que foi importante para essa região?", r:"Foi um conjunto de técnicas agrícolas (mecanização, irrigação e uso de produtos químicos) dos anos 1960. Foi importante porque tornou possível a agricultura numa região de seca longa e solos pouco férteis."},
+   {q:"O que é o Pantanal e o que acontece com ele na estação chuvosa?", r:"É uma área plana e de baixa altitude entre MT e MS. Na estação chuvosa, o rio Paraguai transborda e alaga grande parte dessa região."}
+  ]},
+
+ {cor:"#c0392b", icon:"🏙️", titulo:"Região Sudeste", paginas:"Cap. 7 · p.118-119",
+  texto:`<p>É a região <span class="destaque">mais urbanizada, mais industrializada e mais populosa</span> do Brasil. Tem 4 estados: <strong>São Paulo, Minas Gerais, Rio de Janeiro e Espírito Santo</strong>.</p>
+  <p>Tem grandes polos industriais (automobilística, petroquímica, aeroespacial, telecomunicações) e os <strong>tecnopolos</strong> — cidades de alta tecnologia: São José dos Campos (aeroespacial), São Carlos (nanotecnologia) e Campinas (telecomunicações).</p>
+  <p>Aqui ficam as <strong>maiores metrópoles</strong>: São Paulo, Rio de Janeiro e Belo Horizonte. Mas o Sudeste não é só indústria: também tem agricultura forte e moderna (cana, café, soja, laranja) e pecuária, sobretudo em SP e MG.</p>`,
+  perguntas:[
+   {q:"Por que o Sudeste é a região mais importante economicamente?", r:"Porque é a mais urbanizada, mais industrializada e mais populosa, com grandes polos industriais e as maiores metrópoles."},
+   {q:"O que são tecnopolos? Dê um exemplo.", r:"São cidades com indústrias de alta tecnologia e mão de obra especializada. Ex.: São José dos Campos (aeroespacial), São Carlos (nanotecnologia) ou Campinas (telecomunicações)."},
+   {q:"Quais são os quatro estados do Sudeste?", r:"São Paulo, Minas Gerais, Rio de Janeiro e Espírito Santo."}
+  ]},
+
+ {cor:"#2b6cb0", icon:"❄️", titulo:"Região Sul", paginas:"Cap. 7 · p.119-120",
+  texto:`<p>É a <span class="destaque">MENOR região</span> em território. Tem clima <strong>subtropical</strong> (mais frio), porque fica quase toda ao sul do trópico de Capricórnio. Tem só 3 estados: <strong>Paraná, Santa Catarina e Rio Grande do Sul</strong>.</p>
+  <p>Sua história é marcada pela <strong>imigração europeia</strong> do fim do século XIX. Produz muito na agricultura e na pecuária: gado bovino, ovino e suíno, além de café, trigo, soja e milho.</p>
+  <p>Detalhe importante para a prova: é a região com a <strong>maior presença de pequenas propriedades familiares (minifúndios)</strong>. As terras eram pouco procuradas pelos grandes fazendeiros (por causa do frio), então a divisão das terras ficou mais justa.</p>`,
+  perguntas:[
+   {q:"A região Sul é grande ou pequena? Qual é o seu clima?", r:"É a MENOR região do Brasil em território. Tem clima subtropical (mais frio)."},
+   {q:"Que acontecimento histórico marcou muito a ocupação do Sul?", r:"A imigração europeia do fim do século XIX."},
+   {q:"Por que o Sul tem mais pequenas propriedades familiares (minifúndios) que o resto do país?", r:"Porque as terras eram pouco procuradas pelos grandes fazendeiros (por causa do clima mais frio), então a distribuição das terras ficou mais justa, com pequenas propriedades de famílias imigrantes."}
+  ]}
+];
+
+const PEGADINHAS = [
+ "<b>Domínio NÃO é o mesmo que região.</b> Domínio morfoclimático (cap. 6) é sobre a natureza. Região do IBGE (cap. 7) é divisão do governo. Não misture!",
+ "<b>Mares de Morros = o MAIS devastado.</b> Não confunda: o mais devastado é o dos Mares de Morros (Mata Atlântica), não a Amazônia.",
+ "<b>Só 2 domínios são subtropicais:</b> Araucárias e Pradarias. Os outros 4 são intertropicais.",
+ "<b>Norte = MAIOR em território, mas pouca gente.</b> Sudeste = mais populosa. Não troque os dois!",
+ "<b>Nordeste = MAIS estados (9).</b> Sul = MENOS território. Sudeste = mais população.",
+ "<b>Agreste e Meio-Norte</b> são as sub-regiões de TRANSIÇÃO do Nordeste. Sertão é a maior em extensão.",
+ "<b>Tocantins é da região NORTE</b>, não do Centro-Oeste — mesmo tendo saído da divisão de Goiás (1988).",
+ "<b>Calagem</b> (no Cerrado) corrige a ACIDEZ do solo com calcário. Não confunda com irrigação.",
+ "<b>Mata de igapó</b> fica perto dos rios e alaga quase o ano todo; <b>terra firme</b> não alaga e tem as maiores árvores.",
+ "<b>Petrolina (PE) e Juazeiro (BA)</b> produzem frutas por IRRIGAÇÃO com a água do Rio São Francisco — aparecem na Caatinga E no Sertão."
+];
+
+const TOTAL = BLOCOS.length;
+let blocoAtual = 0;
+let blocosCompletos = new Array(TOTAL).fill(false);
+let respostas = {};        // "i_p" -> texto
+let conferidos = new Array(TOTAL).fill(false);
+let avaliacoes = {};       // "i_p" -> "acertei" | "revisar"
+let ultimoSalvamento = null;
+
+function salvar(){
+  ultimoSalvamento = new Date().toISOString();
+  const estado = {blocoAtual, blocosCompletos, respostas, conferidos, avaliacoes, ultimoSalvamento};
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); }catch(e){}
+  atualizarStatus();
+}
+function carregar(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const e = JSON.parse(raw);
+    if(typeof e.blocoAtual==='number') blocoAtual=e.blocoAtual;
+    if(Array.isArray(e.blocosCompletos)) blocosCompletos=e.blocosCompletos;
+    if(e.respostas) respostas=e.respostas;
+    if(Array.isArray(e.conferidos)) conferidos=e.conferidos;
+    if(e.avaliacoes) avaliacoes=e.avaliacoes;
+    if(e.ultimoSalvamento) ultimoSalvamento=e.ultimoSalvamento;
+  }catch(e){}
+}
+function atualizarStatus(){
+  const el=document.getElementById('ultimoSalvo');
+  if(ultimoSalvamento){
+    const d=new Date(ultimoSalvamento);
+    el.textContent=d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  }else{el.textContent='ainda não salvou';}
+}
+function atualizarProgresso(){
+  const feitos=blocosCompletos.filter(Boolean).length;
+  document.getElementById('progBar').style.width=(feitos/TOTAL*100)+'%';
+  document.getElementById('progLabel').textContent= feitos===TOTAL ? '✅ Todos os 12 blocos concluídos!' : ('Bloco '+(blocoAtual+1)+' de '+TOTAL);
+  const dots=document.getElementById('progDots'); dots.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    let c='dot';
+    if(blocosCompletos[i]) c+=' completo';
+    else if(i===blocoAtual) c+=' atual';
+    else if(i>blocoAtual) c+=' bloqueado';
+    dots.innerHTML+='<div class="'+c+'">'+(blocosCompletos[i]?'✓':(i+1))+'</div>';
+  }
+}
+function render(){
+  const cont=document.getElementById('blocos'); cont.innerHTML='';
+  const ate = Math.min(blocoAtual, TOTAL-1);
+  for(let i=0;i<=ate;i++){
+    const b=BLOCOS[i];
+    let perg='';
+    b.perguntas.forEach((p,pi)=>{
+      const key=i+'_'+pi;
+      const val=respostas[key]||'';
+      const conf=conferidos[i];
+      perg+=`<div class="pergunta">
+        <div class="pergunta-txt"><span>${pi+1}.</span> ${p.q}</div>
+        <textarea id="ta${key}" data-bloco="${i}" oninput="onInput(${i})" ${conf?'disabled':''}>${val.replace(/</g,'&lt;')}</textarea>
+        <div class="modelo ${conf?'visivel':''}" id="mod${key}"><b>💡 Resposta-modelo:</b> ${p.r}</div>
+        <div class="autoaval ${conf?'visivel':''}" id="av${key}">
+          <span>Como você foi?</span>
+          <button class="btn-aval acertei ${avaliacoes[key]==='acertei'?'sel':''}" onclick="avaliar(${i},${pi},'acertei')">✅ Acertei</button>
+          <button class="btn-aval revisar ${avaliacoes[key]==='revisar'?'sel':''}" onclick="avaliar(${i},${pi},'revisar')">📌 Preciso revisar</button>
+        </div>
+      </div>`;
+    });
+    const conf=conferidos[i];
+    cont.innerHTML+=`<div class="bloco">
+      <div class="bloco-header" style="background:linear-gradient(135deg,${b.cor},${sombrear(b.cor)})">
+        <div class="bloco-num">${i+1}</div>
+        <div class="bloco-icon">${b.icon}</div>
+        <div><div class="bloco-titulo">${b.titulo}</div><span class="bloco-paginas">${b.paginas}</span></div>
+      </div>
+      <div class="bloco-texto"><div class="bloco-texto-label">📖 LEIA COM ATENÇÃO</div>${b.texto}</div>
+      <div class="bloco-perguntas"><div class="bloco-perguntas-label">✏️ Responda com suas palavras</div>${perg}</div>
+      <div class="bloco-acoes" id="acoes${i}">
+        ${conf?'':`<button class="btn-conferir desabilitado" id="btnConf${i}" onclick="conferir(${i})">✅ Conferir</button><span class="aviso-preencha" id="aviso${i}">Responda as 3 perguntas (mín. 3 letras) para liberar.</span>`}
+        ${(conf && i===blocoAtual && i<TOTAL-1)?`<button class="btn-avancar visivel" onclick="avancar()">Próximo bloco ➡️</button>`:''}
+        ${(conf && i===TOTAL-1)?`<span class="aviso-preencha">🎉 Último bloco concluído! Veja seu resumo abaixo.</span>`:''}
+      </div>
+    </div>`;
+  }
+  // atualizar estados de botão conferir
+  for(let i=0;i<=ate;i++){ if(!conferidos[i]) checarPreenchimento(i); }
+  if(blocosCompletos.every(Boolean)) mostrarFim();
+  atualizarProgresso();
+}
+function sombrear(hex){
+  // escurece a cor para o gradiente
+  const n=parseInt(hex.slice(1),16);
+  let r=(n>>16)-30, g=((n>>8)&255)-30, b=(n&255)-30;
+  r=Math.max(0,r);g=Math.max(0,g);b=Math.max(0,b);
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+function onInput(i){
+  const tas=document.querySelectorAll('#blocos textarea[data-bloco="'+i+'"]');
+  tas.forEach(ta=>{ respostas[ta.id.slice(2)]=ta.value; });
+  checarPreenchimento(i);
+  salvar();
+}
+function checarPreenchimento(i){
+  const btn=document.getElementById('btnConf'+i);
+  if(!btn) return;
+  const tas=document.querySelectorAll('#blocos textarea[data-bloco="'+i+'"]');
+  let ok=true;
+  tas.forEach(ta=>{ if(ta.value.trim().length<3) ok=false; });
+  btn.classList.toggle('desabilitado', !ok);
+  const aviso=document.getElementById('aviso'+i);
+  if(aviso) aviso.style.display = ok ? 'none':'inline';
+}
+function conferir(i){
+  const btn=document.getElementById('btnConf'+i);
+  if(btn && btn.classList.contains('desabilitado')) return;
+  conferidos[i]=true;
+  blocosCompletos[i]=true;
+  salvar();
+  render();
+  const el=document.querySelectorAll('.bloco')[i];
+  if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function avaliar(i,pi,tipo){
+  avaliacoes[i+'_'+pi]=tipo;
+  // marca bloco como completo quando todas as 3 perguntas foram avaliadas
+  const b=BLOCOS[i]; let todas=true;
+  for(let p=0;p<b.perguntas.length;p++){ if(!avaliacoes[i+'_'+p]) todas=false; }
+  if(todas && conferidos[i]) blocosCompletos[i]=true;
+  salvar();
+  render();
+}
+function avancar(){
+  if(blocoAtual<TOTAL-1){ blocoAtual++; salvar(); render();
+    setTimeout(()=>{const els=document.querySelectorAll('.bloco');if(els[blocoAtual])els[blocoAtual].scrollIntoView({behavior:'smooth',block:'start'});},120);
+  }
+}
+function mostrarFim(){
+  // pegadinhas
+  const lista=document.getElementById('listaPegadinhas');
+  if(lista.children.length===0){ PEGADINHAS.forEach(p=>{ lista.innerHTML+='<div class="pegadinha">'+p+'</div>'; }); }
+  document.getElementById('pegadinhas').classList.add('visivel');
+  // resumo
+  let ac=0, rev=0;
+  Object.values(avaliacoes).forEach(v=>{ if(v==='acertei')ac++; else if(v==='revisar')rev++; });
+  document.getElementById('totAcertei').textContent=ac;
+  document.getElementById('totRevisar').textContent=rev;
+  const dica=document.getElementById('dicaFinal');
+  if(rev===0) dica.innerHTML='Mandou muito bem! 👏 Agora siga para o <b>Quiz</b> para testar o que aprendeu.';
+  else dica.innerHTML='Você marcou <b>'+rev+'</b> ponto(s) para revisar. Volte neles no <b>Resumo</b> e depois faça o <b>Quiz</b>. Você consegue! 💪';
+  document.getElementById('resumoFinal').classList.add('visivel');
+}
+
+// CONTROLES
+document.getElementById('btnExportar').onclick=()=>{
+  const dados=localStorage.getItem(STORAGE_KEY)||'{}';
+  const blob=new Blob([dados],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='leitura_guiada_geografia_progresso.json';
+  a.click();
+};
+document.getElementById('btnImportarTrigger').onclick=()=>document.getElementById('btnImportar').click();
+document.getElementById('btnImportar').onchange=(ev)=>{
+  const f=ev.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ localStorage.setItem(STORAGE_KEY,r.result); location.reload(); }catch(e){ alert('Arquivo inválido.'); } };
+  r.readAsText(f);
+};
+document.getElementById('btnZerar').onclick=()=>{
+  if(confirm('Tem certeza? Isso apaga TODO o progresso (para outra criança usar do zero).')){
+    localStorage.removeItem(STORAGE_KEY); location.reload();
+  }
+};
+
+carregar();
+atualizarStatus();
+render();
+</script>
+</body>
+</html>
